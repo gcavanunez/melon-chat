@@ -1,7 +1,7 @@
 {
 	// Use `eslint` for vue, ts and js
 	"editor.codeActionsOnSave": {
-		"source.fixAll.eslint": true
+		"source.fixAll.eslint": "explicit"
 	},
 	"[vue]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -16,11 +16,14 @@
 		"editor.defaultFormatter": "dbaeumer.vscode-eslint"
 	},
 	"eslint.validate": ["javascript", "typescript", "vue"],
-	// Tailwind Support, see https://tailwindcss.nuxt.dev/tailwind/editor-support
-	// "tailwindCSS.experimental.configFile": ".nuxt/tailwind.config.cjs",
+	// Each app has its own flat config
+	"eslint.workingDirectories": [{ "mode": "auto" }],
+	// Tailwind CSS v4 is configured from the stylesheet
+	"tailwindCSS.experimental.configFile": "apps/web/app/assets/css/main.css",
 	"files.associations": {
-		"*.css": "tailwindcss"
+		"*.css": "tailwindcss",
+		"wrangler.json": "jsonc"
 	},
-	// Auto-complete `.value` attribute when volar is installed
-	"volar.autoCompleteRefs": true
+	// Auto-complete `.value` attribute
+	"vue.autoInsert.dotValue": true
 }

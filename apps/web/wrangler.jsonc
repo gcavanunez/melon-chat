@@ -1,0 +1,10 @@
+// Nitro merges this with the generated build config (main, assets) on `nuxt build`.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "melon-chat",
+	"compatibility_date": "2026-10-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": {
+		"enabled": true,
+	},
+}

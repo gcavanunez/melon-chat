@@ -45,7 +45,7 @@ pnpm build
 
 ## Deployment
 
-Both workers deploy to your Cloudflare account with `wrangler`.
+Both workers deploy to your Cloudflare account with `wrangler`. The root `vercel.json` disables automatic Git deployments from the previous Vercel integration.
 
 ### GitHub Actions
 

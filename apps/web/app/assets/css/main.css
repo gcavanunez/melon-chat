@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "@radix-ui/colors/black-alpha.css";
+@import "@radix-ui/colors/mauve.css";
+
+@plugin "@tailwindcss/forms";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+	--color-gray-50: var(--color-stone-50);
+	--color-gray-100: var(--color-stone-100);
+	--color-gray-200: var(--color-stone-200);
+	--color-gray-300: var(--color-stone-300);
+	--color-gray-400: var(--color-stone-400);
+	--color-gray-500: var(--color-stone-500);
+	--color-gray-600: var(--color-stone-600);
+	--color-gray-700: var(--color-stone-700);
+	--color-gray-800: var(--color-stone-800);
+	--color-gray-900: var(--color-stone-900);
+	--color-gray-950: var(--color-stone-950);
+
+	--color-blackA9: var(--black-a9);
+	--color-mauve1: var(--mauve-1);
+	--color-mauve2: var(--mauve-2);
+	--color-mauve5: var(--mauve-5);
+	--color-mauve8: var(--mauve-8);
+	--color-mauve11: var(--mauve-11);
+}
+
+@theme {
+	--animate-overlayShow: overlayShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+	--animate-contentShow: contentShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+	--animate-slideDownAndFade: slideDownAndFade 400ms
+		cubic-bezier(0.16, 1, 0.3, 1);
+	--animate-slideLeftAndFade: slideLeftAndFade 400ms
+		cubic-bezier(0.16, 1, 0.3, 1);
+	--animate-slideUpAndFade: slideUpAndFade 400ms cubic-bezier(0.16, 1, 0.3, 1);
+	--animate-slideRightAndFade: slideRightAndFade 400ms
+		cubic-bezier(0.16, 1, 0.3, 1);
+
+	@keyframes overlayShow {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+	@keyframes slideDownAndFade {
+		from {
+			opacity: 0;
+			transform: translateY(-2px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	@keyframes slideLeftAndFade {
+		from {
+			opacity: 0;
+			transform: translateX(2px);
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
+	@keyframes slideUpAndFade {
+		from {
+			opacity: 0;
+			transform: translateY(2px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	@keyframes slideRightAndFade {
+		from {
+			opacity: 0;
+			transform: translateX(-2px);
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
+	@keyframes contentShow {
+		from {
+			opacity: 0;
+			transform: translateY(2%) scale(0.96);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
+	}
+}
+
+@layer base {
+	/* Tailwind v4 defaults buttons to `cursor: default`; keep the v3 behavior. */
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+}
+
+html {
+	background-color: --theme(--color-gray-950);
+}
+html,
+body,
+#__nuxt {
+	height: 100%;
+}

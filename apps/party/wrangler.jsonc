@@ -1,0 +1,16 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "melon-chat-party",
+	"main": "src/server.ts",
+	"compatibility_date": "2026-10-01",
+	"observability": {
+		"enabled": true,
+	},
+	"dev": {
+		"port": 1999,
+	},
+	"durable_objects": {
+		"bindings": [{ "name": "Main", "class_name": "Chat" }],
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Chat"] }],
+}

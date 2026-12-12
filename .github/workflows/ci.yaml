@@ -6,45 +6,70 @@ on:
     pull_request:
         branches: [main]
 
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-    lint:
+    check:
         runs-on: ubuntu-latest
 
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@v7
 
-            - name: Use Node.js 18.14.2
-              uses: actions/setup-node@v3
+            - uses: pnpm/action-setup@v6
+
+            - uses: actions/setup-node@v7
               with:
-                  node-version: 18.14.2
-
-            - name: Setup
-              run: npm i -g @antfu/ni
+                  node-version-file: .nvmrc
+                  cache: pnpm
 
             - name: Install
-              run: nci
+              run: pnpm install --frozen-lockfile
+
+            - name: Format
+              run: pnpm run format:check
 
             - name: Lint
-              run: nr lint
+              run: pnpm run lint
 
-    build:
+            - name: Typecheck
+              run: pnpm run typecheck
+
+            - name: Build
+              run: pnpm run build
+
+            - name: Validate web Worker bundle and assets
+              run: pnpm --filter @melon-chat/web exec wrangler deploy --dry-run
+
+    deploy:
+        needs: check
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
 
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@v7
 
-            - name: Use Node.js 18.14.2
-              uses: actions/setup-node@v3
+            - uses: pnpm/action-setup@v6
+
+            - uses: actions/setup-node@v7
               with:
-                  node-version: 18.14.2
-
-            - name: Setup
-              run: npm i -g @antfu/ni
+                  node-version-file: .nvmrc
+                  cache: pnpm
 
             - name: Install
-              run: nci
+              run: pnpm install --frozen-lockfile
 
-            - name: Build
-              run: nr build
-
-    # TODO: Add more steps here, like "nr test" as you add the tooling for it
+            - name: Deploy PartyServer and Nuxt
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  NUXT_PUBLIC_PARTY: ${{ vars.NUXT_PUBLIC_PARTY }}
+              run: |
+                  : "${CLOUDFLARE_API_TOKEN:?Missing Cloudflare API token secret}"
+                  : "${CLOUDFLARE_ACCOUNT_ID:?Missing Cloudflare account ID secret}"
+                  : "${NUXT_PUBLIC_PARTY:?Missing party Worker host variable}"
+                  pnpm run deploy
